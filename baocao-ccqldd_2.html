@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo cáo định kỳ – Chi cục Quản lý đất đai</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+:root{
+  --bg:#f2f1ed;--sur:#fff;--bdr:rgba(0,0,0,.09);--bdrs:rgba(0,0,0,.20);
+  --tx:#1a1a18;--mu:#68685f;--te:#aaa9a3;
+  --pr:#174a82;--prbg:#e6f0fb;--prh:#103660;
+  --ok:#096b45;--okbg:#ddf4eb;
+  --wa:#7a4806;--wabg:#faead5;
+  --er:#7a1c1c;--erbg:#fce8e8;
+  --r:8px;--rl:13px;--sh:0 1px 4px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;line-height:1.55;color:var(--tx);background:var(--bg);min-height:100vh}
+a{color:var(--pr)}
+/* Topbar */
+.top{background:var(--pr);color:#fff;padding:0 24px;display:flex;align-items:center;gap:14px;height:50px;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+.top-t{font-size:14px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-s{font-size:11px;opacity:.68;white-space:nowrap}
+.tbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#fff;font-size:12px;padding:4px 11px;border-radius:var(--r);cursor:pointer;font-family:inherit;white-space:nowrap;transition:.12s}
+.tbtn:hover{background:rgba(255,255,255,.24)}
+/* Main */
+.main{max-width:1080px;margin:0 auto;padding:22px 18px 80px}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border:1px solid var(--bdrs);background:#fff;border-radius:var(--r);font-size:13px;cursor:pointer;font-family:inherit;color:var(--tx);transition:.12s;white-space:nowrap}
+.btn:hover{background:#f2f1ed}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.bpr{background:var(--pr);color:#fff;border-color:var(--pr)}.bpr:hover{background:var(--prh)}
+.ber{color:var(--er);border-color:var(--er)}.ber:hover{background:var(--erbg)}
+.bsm{padding:3px 9px;font-size:12px}
+/* Form */
+.inp,.sel,.ta{display:block;width:100%;padding:7px 11px;font-size:14px;border:1px solid var(--bdrs);border-radius:var(--r);background:#fff;font-family:inherit;color:var(--tx);transition:.14s}
+.inp:focus,.sel:focus,.ta:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 3px var(--prbg)}
+.ta{resize:vertical;min-height:120px;line-height:1.7}
+.lbl{display:block;font-size:11.5px;color:var(--mu);margin-bottom:3px;font-weight:500}
+/* Cards */
+.card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:17px 20px;box-shadow:var(--sh)}
+.row{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:13px 16px;cursor:pointer;transition:.12s}
+.row:hover{border-color:var(--bdrs);box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.rok{border-left:3px solid var(--ok)}.rwa{border-left:3px solid var(--wa)}.rdft{border-left:3px solid #ccc}
+/* Badges */
+.bdg{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.bdr{background:#eeede6;color:#5a5950}.bdp{background:var(--wabg);color:var(--wa)}.bdo{background:var(--okbg);color:var(--ok)}.bda{background:#eeedfb;color:#3730a3}
+/* Code badge */
+.cod{display:inline-block;background:#edecea;color:#5a5950;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:var(--r);min-width:36px;text-align:center;letter-spacing:.2px;white-space:nowrap}
+/* Stats */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--bdr);border-radius:var(--r);padding:12px 14px}
+.slbl{font-size:10.5px;color:var(--mu);font-weight:500;text-transform:uppercase;letter-spacing:.4px}
+.sval{font-size:22px;font-weight:700;margin-top:3px}
+/* Util */
+.fx{display:flex}.f1{flex:1}.ac{align-items:center}.jb{justify-content:space-between}.wr{flex-wrap:wrap}
+.g1{gap:4px}.g2{gap:8px}.g3{gap:12px}.g4{gap:16px}
+.m1{margin-top:4px}.m2{margin-top:8px}.m3{margin-top:12px}.m4{margin-top:16px}.m6{margin-top:24px}
+.mb2{margin-bottom:8px}.mb3{margin-bottom:12px}.mb4{margin-bottom:16px}.mb6{margin-bottom:24px}
+.g2c{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.g3c{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.mu{color:var(--mu)}.te{color:var(--te)}.sm{font-size:13px}.xs{font-size:11.5px}.w6{font-weight:600}.w5{font-weight:500}
+.tr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Modal */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.40);display:flex;align-items:flex-start;justify-content:center;z-index:200;padding:16px;overflow-y:auto}
+.modal{background:#fff;border-radius:var(--rl);width:100%;max-width:800px;padding:24px;margin:auto;position:relative}
+/* Toast */
+#toast{position:fixed;bottom:22px;right:22px;background:var(--tx);color:#fff;padding:9px 16px;border-radius:var(--r);font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.20);z-index:999;display:none;max-width:320px}
+#toast.err{background:var(--er)}
+/* Login */
+.lwrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
+.lcard{background:#fff;border:1px solid var(--bdr);border-radius:var(--rl);padding:30px 34px;width:100%;max-width:400px;box-shadow:0 4px 24px rgba(0,0,0,.09)}
+/* Tabs */
+.tabs{display:flex;gap:2px;background:#e6e5e0;padding:3px;border-radius:var(--r);width:fit-content}
+.tab{padding:5px 14px;border-radius:calc(var(--r) - 2px);font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;font-family:inherit;color:var(--mu);transition:.14s}
+.tab.on{background:#fff;color:var(--pr);box-shadow:var(--sh)}
+/* Section headers */
+.shdr{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--te);padding:14px 0 4px;margin-top:6px}
+/* Hint */
+.hint{background:#f8f7f2;border:1px solid var(--bdr);border-radius:var(--r);padding:9px 13px;font-size:12px;color:var(--mu);line-height:1.65}
+/* Filter */
+.fbar{display:flex;align-items:center;gap:8px;margin-bottom:13px;flex-wrap:wrap}
+/* Period badge */
+.ptb{font-size:10.5px;background:var(--prbg);color:var(--pr);padding:2px 8px;border-radius:20px;font-weight:600}
+/* Table */
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--bdr);font-size:13px}
+th{font-weight:600;color:var(--mu);background:#fafaf7;font-size:11.5px}
+hr{border:none;border-top:1px solid var(--bdr);margin:16px 0}
+/* Spinner */
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .65s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* Scrollbar */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:3px}
+/* Announcement box */
+.ann-box{background:linear-gradient(135deg,#fff8e6,#fff3d0);border:1px solid #f0c060;border-radius:var(--r);padding:10px 14px;font-size:12.5px;line-height:1.65}
+.ann-item{padding:3px 0;color:var(--tx)}
+.ann-item::before{content:"📌 ";font-size:11px}
+/* Sub-section indent */
+.sub-hint{background:#f0f4fa;border-left:3px solid var(--pr);border-radius:0 var(--r) var(--r) 0;padding:8px 12px;font-size:12px;color:var(--mu);margin-bottom:6px;line-height:1.65}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="toast"></div>
+<script>
+// ═══════════════════════════════════════
+// CẤU TRÚC 16 MỤC ĐỀ CƯƠNG (chi tiết theo mẫu thực tế)
+// ═══════════════════════════════════════
+var SECS = [
+  // ─── PHẦN I ───
+  {
+    code:'I.1', group:'I',
+    title:'Tham mưu xây dựng văn bản quy phạm pháp luật',
+    hint:'Liệt kê các NQ/QĐ đã trình HĐND, UBND tỉnh ban hành; các dự thảo đã trình chờ phê duyệt; các dự thảo đang hoàn thiện trình Lãnh đạo Sở; các dự thảo đang lấy ý kiến góp ý; các văn bản đang xây dựng/xin chủ trương. Nêu số văn bản QPPL đã ban hành và đang xây dựng.',
+    subs:[
+      {key:'a', label:'Đã ban hành', hint:'NQ của HĐND tỉnh; QĐ của UBND tỉnh đã có hiệu lực trong kỳ.'},
+      {key:'b', label:'Đã trình – chờ phê duyệt', hint:'Các dự thảo đã trình UBND tỉnh, đang chờ ký ban hành.'},
+      {key:'c', label:'Đang hoàn thiện/lấy ý kiến', hint:'Các dự thảo đang lấy ý kiến các Sở, ngành; đang tiếp thu giải trình.'},
+      {key:'d', label:'Đang xây dựng/xin chủ trương', hint:'Các văn bản đang soạn thảo hoặc mới xin chủ trương xây dựng.'},
+    ]
+  },
+  {
+    code:'I.2', group:'I',
+    title:'Công tác quy hoạch, kế hoạch sử dụng đất',
+    hint:'Tham mưu trình HĐND thông qua danh mục dự án thu hồi đất; góp ý điều chỉnh quy hoạch quốc gia/tỉnh/phân khu/chi tiết; thoả thuận địa điểm; hướng dẫn UBND cấp xã xử lý quy hoạch sau NQ 254/2025/QH15; phúc đáp kiến nghị về quy hoạch...',
+    subs:[]
+  },
+  {
+    code:'I.3', group:'I',
+    title:'Thu hút đầu tư – góp ý dự án (động lực tăng trưởng)',
+    hint:'Số văn bản tham mưu Sở góp ý đề xuất chấp thuận chủ trương đầu tư / điều chỉnh chủ trương đầu tư; liệt kê nội dung góp ý chính theo đề nghị của các Sở Tài chính, Xây dựng, Công thương…',
+    subs:[]
+  },
+  {
+    code:'I.4', group:'I',
+    title:'Phương án sử dụng đất (PASDĐ)',
+    hint:'Tách thành 3 nhóm rõ ràng: (1) Đất nguồn gốc thu hồi do UBND xã/phường lập; (2) PASDĐ của các Công ty NLN, Ban Quản lý rừng; (3) Tổ chức kinh tế phải lập theo Điều 180 Luật Đất đai.',
+    subs:[
+      {key:'a', label:'UBND xã/phường lập PASDĐ', hint:'Các xã/phường đã trình, đang hoàn thiện hồ sơ, đang lấy ý kiến HĐTĐ.'},
+      {key:'b', label:'Công ty NLN, Ban Quản lý rừng', hint:'Tham mưu HĐTĐ thẩm định PASDĐ của các đơn vị; kết quả, tiến độ.'},
+      {key:'c', label:'Tổ chức kinh tế (Điều 180)', hint:'Đôn đốc, số hồ sơ đã nộp/chưa nộp; kết quả thẩm định nếu có.'},
+    ]
+  },
+  {
+    code:'I.5', group:'I',
+    title:'Giao đất, cho thuê đất, CMSDĐ, gia hạn, thu hồi đất; bồi thường GPMB; đấu giá QSDĐ; đăng ký cấp GCN',
+    hint:'Tổng hợp số lượng quyết định giao/cho thuê/CMSDĐ/thu hồi đất đã tham mưu. Nêu kết quả đấu giá QSDĐ; tình hình tạo quỹ đất sạch. Kết quả giải quyết kiến nghị về bồi thường GPMB, thi hành bản án.',
+    subs:[
+      {key:'a', label:'Giao đất, cho thuê, chuyển mục đích, thu hồi đất', hint:'Số lượng QĐ thu hồi đất, cho phép CMSDĐ, chuyển hình thức, cho thuê đất, giao đất đã tham mưu ban hành trong kỳ. Nêu cụ thể diện tích, đơn vị thụ hưởng, số QĐ.'},
+      {key:'b', label:'Đấu giá QSDĐ; tạo quỹ đất sạch', hint:'Số lô đất đang thẩm định phương án đấu giá; kết quả đấu giá nếu có; tình hình rà soát quỹ đất sạch thu hút đầu tư.'},
+      {key:'c', label:'Bồi thường, GPMB và các kiến nghị liên quan', hint:'Tổng hợp các nội dung/kiến nghị/vướng mắc về BTGPMB đã tham mưu xử lý; kết quả triển khai dự án trọng điểm.'},
+      {key:'d', label:'Đăng ký, cấp giấy chứng nhận QSDĐ', hint:'Hướng dẫn, xử lý vướng mắc về cấp GCN; phúc đáp kiến nghị của địa phương về cấp GCN lần đầu.'},
+    ]
+  },
+  {
+    code:'I.6', group:'I',
+    title:'Kiểm tra, xử lý vi phạm về đất đai; giải quyết khiếu nại, tố cáo và kiến nghị về đất đai',
+    hint:'Chia rõ 4 nhóm: (1) Khiếu nại đất đai; (2) Khiếu kiện hành chính/thi hành bản án; (3) Kiểm tra tiến độ sử dụng đất/xử lý vi phạm; (4) Tiếp nhận, xử lý, chuyển đơn kiến nghị phản ánh.',
+    subs:[
+      {key:'a', label:'Giải quyết khiếu nại đất đai', hint:'Số vụ đang tham mưu giải quyết; kết quả: số QĐ giải quyết khiếu nại đã ban hành, số vụ đang xác minh.'},
+      {key:'b', label:'Khiếu kiện hành chính; thi hành bản án', hint:'Số vụ tham mưu thi hành bản án; ý kiến cung cấp hồ sơ tòa án; nội dung kháng cáo nếu có.'},
+      {key:'c', label:'Kiểm tra tiến độ sử dụng đất; xử lý vi phạm', hint:'Số dự án đã kiểm tra; kết quả: gia hạn, bất khả kháng, thu hồi, xử phạt. Tham gia đoàn kiểm tra liên ngành.'},
+      {key:'d', label:'Xử lý đơn kiến nghị, phản ánh', hint:'Số đơn đã trả lời trực tiếp; số đơn chuyển UBND cấp xã; kiến nghị về phân loại đầu mối tiếp nhận đơn.'},
+    ]
+  },
+  {
+    code:'I.7', group:'I',
+    title:'Về giá đất; hệ số điều chỉnh giá đất (Hệ số K)',
+    hint:'Nêu kết quả: hệ số K đã ban hành; bảng giá đất điều chỉnh; giá đất cụ thể đã tham mưu thẩm định; hướng dẫn xử lý vướng mắc phân định trường hợp áp dụng bảng giá/K/giá đất cụ thể; hội đồng định giá tài sản.',
+    subs:[
+      {key:'a', label:'Hệ số điều chỉnh giá đất (Hệ số K)', hint:'QĐ hệ số K đã ban hành; đang xây dựng hệ số K năm tiếp theo; NQ mức tối đa/tối thiểu Ktt.'},
+      {key:'b', label:'Bảng giá đất', hint:'NQ HĐND về bảng giá đất mới/điều chỉnh; tiến độ xây dựng, thẩm định.'},
+      {key:'c', label:'Giá đất cụ thể', hint:'Số phương án giá đất cụ thể đang tham mưu thẩm định; kết quả phê duyệt; tháo gỡ vướng mắc về phương pháp định giá.'},
+      {key:'d', label:'Hội đồng định giá tài sản; hướng dẫn khác', hint:'Các văn bản hướng dẫn tháo gỡ vướng mắc áp dụng bảng giá, K, giá đất cụ thể; định giá theo yêu cầu tư pháp.'},
+    ]
+  },
+  {
+    code:'I.8', group:'I',
+    title:'Thống kê, kiểm kê đất đai',
+    hint:'Kết quả phê duyệt thống kê/kiểm kê đất đai năm trước; tiến độ báo cáo về Bộ NN&MT; các vấn đề phát sinh trong thống kê đất đai sau hợp nhất tỉnh.',
+    subs:[]
+  },
+  {
+    code:'I.9', group:'I',
+    title:'Xây dựng cơ sở dữ liệu đất đai; đo đạc, bản đồ, viễn thám',
+    hint:'Kế hoạch tăng cường đo đạc, lập bản đồ địa chính; tiến độ hoàn thiện CSDL đất đai các huyện; kiểm tra, nghiệm thu, kiểm định sản phẩm đo đạc; kiểm tra chấp hành pháp luật đo đạc; báo cáo viễn thám.',
+    subs:[
+      {key:'a', label:'Xây dựng, hoàn thiện CSDL đất đai', hint:'Tiến độ dự án CSDL các huyện; tham mưu kế hoạch; hội nghị triển khai; đôn đốc đơn vị thi công, VPĐKĐ.'},
+      {key:'b', label:'Đo đạc, bản đồ địa chính', hint:'Thẩm định phạm vi/giải pháp kỹ thuật; nghiệm thu, kiểm định chất lượng; kiểm tra tổ chức hoạt động đo đạc; hướng dẫn chỉnh lý hồ sơ địa chính.'},
+      {key:'c', label:'Báo cáo viễn thám; nhiệm vụ khác', hint:'Báo cáo hoạt động viễn thám gửi Bộ; tham gia ý kiến bản đồ địa hình phục vụ quy hoạch đô thị.'},
+    ]
+  },
+  {
+    code:'I.10', group:'I',
+    title:'Kết quả thực hiện Đề án 104',
+    hint:'Kiểm tra tiến độ tại các xã; hướng dẫn UBND xã lập Kế hoạch mẫu, Phương án mẫu; đôn đốc rà soát số hộ thiếu đất; góp ý phương án hỗ trợ đất đai cho DTTS; báo cáo kết quả gửi các cấp.',
+    subs:[]
+  },
+  {
+    code:'I.11', group:'I',
+    title:'Thực hiện các thông báo kết luận của Tỉnh ủy; UBND tỉnh',
+    hint:'Liệt kê các TB kết luận của Bí thư Tỉnh ủy / Ban Thường vụ Tỉnh ủy và của Chủ tịch/UBND tỉnh liên quan đến lĩnh vực đất đai trong kỳ. Nêu nội dung chỉ đạo và kết quả thực hiện cụ thể.',
+    subs:[
+      {key:'a', label:'Thực hiện TB kết luận của Tỉnh ủy / Ban Thường vụ Tỉnh ủy', hint:'Số hiệu TB; nội dung chỉ đạo liên quan đất đai; kết quả, tiến độ thực hiện của Chi cục.'},
+      {key:'b', label:'Thực hiện TB kết luận của UBND tỉnh / Chủ tịch UBND tỉnh', hint:'Số hiệu TB/CV chỉ đạo; nội dung; kết quả tham mưu thực hiện; những nội dung còn vướng mắc.'},
+    ]
+  },
+  {
+    code:'I.12', group:'I',
+    title:'Một số công tác khác',
+    hint:'Hỗ trợ, hướng dẫn các đơn vị, địa phương về thủ tục đất đai phức tạp; trả lời kiến nghị cử tri; giám định tư pháp; hủy phôi GCN; rà soát đất quốc phòng; thực hiện các NĐ mới (NĐ 147/2026...); thành lập tổ công tác; và các nhiệm vụ đột xuất khác.',
+    subs:[]
+  },
+  // ─── PHẦN II ───
+  {
+    code:'II.1', group:'II',
+    title:'Đánh giá: Thuận lợi',
+    hint:'Khái quát các mặt thuận lợi: sự lãnh đạo, chỉ đạo quyết liệt của Tỉnh ủy/UBND tỉnh/Lãnh đạo Sở; hệ thống pháp luật đất đai từng bước hoàn thiện; sự phối hợp tốt của các đơn vị, địa phương... Nêu những kết quả nổi bật trong kỳ.',
+    subs:[]
+  },
+  {
+    code:'II.2', group:'II',
+    title:'Đánh giá: Khó khăn, tồn tại',
+    hint:'Khối lượng nhiệm vụ lớn, phức tạp; thiếu nhân lực; vướng mắc pháp lý chưa có hướng dẫn; khó khăn trong phối hợp; đơn thư khiếu nại nhiều và phức tạp; áp lực tiến độ...',
+    subs:[]
+  },
+  {
+    code:'II.3', group:'II',
+    title:'Kiến nghị, đề xuất',
+    hint:'Đề xuất Giám đốc Sở/UBND tỉnh hỗ trợ nhân lực; phân công rõ đầu mối xử lý đơn thư; phân công nhiệm vụ cho các Phòng thuộc Sở cùng tham gia xử lý công việc; kiến nghị Bộ NN&MT hướng dẫn vướng mắc pháp lý...',
+    subs:[]
+  },
+  // ─── PHẦN III ───
+  {
+    code:'III', group:'III',
+    title:'Nhiệm vụ trọng tâm kỳ tiếp theo',
+    hint:'Đánh số 1, 2, 3... Nêu rõ từng nhiệm vụ trọng tâm sẽ thực hiện trong kỳ tới: hoàn thiện VPQPPL theo kế hoạch; đôn đốc PASDĐ; tham mưu hệ số K năm tiếp theo; tháo gỡ GPMB dự án trọng điểm; Đề án 104; rà soát dự án chậm tiến độ; hoàn thiện CSDL đất đai...',
+    subs:[]
+  },
+];
+
+var ORDER = SECS.map(function(s){ return s.code; });
+var TYPES = {month:'Tháng', quarter:'Quý', '6month':'6 tháng', year:'Năm'};
+var KEY = 'ccqldd4';
+
+// ─── DB helpers ───
+function uid(){ return Math.random().toString(36).slice(2)+Date.now().toString(36); }
+function now(){ return new Date().toISOString(); }
+function fmtDT(s){ if(!s)return''; try{return new Date(s).toLocaleString('vi-VN');}catch(e){return s;} }
+function fmtD(s){ if(!s)return'...'; var p=s.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function b64e(s){ try{return btoa(unescape(encodeURIComponent(s)));}catch(e){return btoa(s);} }
+
+function loadDB(){
+  try{return JSON.parse(localStorage.getItem(KEY)||'null')||freshDB();}catch(e){return freshDB();}
+}
+function freshDB(){
+  var db={users:[],allowed:[],periods:[],cur:null};
+  db.allowed.push({email:'admin@ccqldd.local',role:'admin',note:'Mặc định',at:now()});
+  db.users.push({id:uid(),email:'admin@ccqldd.local',pw:b64e('admin123'),name:'Quản trị viên',pos:'Chi cục trưởng',role:'admin'});
+  return db;
+}
+function saveDB(){ localStorage.setItem(KEY,JSON.stringify(DB)); }
+
+// Tạo sections cho một kỳ (có subs)
+function mkSecs(pid){
+  var arr=[];
+  SECS.forEach(function(meta){
+    var s={id:uid(),pid:pid,code:meta.code,owner:'',status:'draft',content:'',uAt:null,uBy:''};
+    if(meta.subs && meta.subs.length){
+      s.subs={};
+      meta.subs.forEach(function(sub){ s.subs[sub.key]=''; });
+    }
+    arr.push(s);
+  });
+  return arr;
+}
+
+// ─── App State ───
+var DB=loadDB();
+var PAGE=DB.cur?'report':'login';
+var MODAL=null; var ESEC=null;
+var FST='all'; var FOW='';
+var AUTH='in';
+
+// ─── Toast ───
+var TT;
+function toast(msg,err){
+  var el=document.getElementById('toast');
+  el.textContent=msg; el.className=err?'err':'';
+  el.style.display='block';
+  clearTimeout(TT); TT=setTimeout(function(){el.style.display='none';},2800);
+}
+
+// ─── Render ───
+function render(){
+  var root=document.getElementById('root');
+  if(!DB.cur){root.innerHTML=rLogin();bLogin();return;}
+  var isAdmin=DB.cur.role==='admin';
+  var period=DB.periods.find(function(p){return p.active;})||null;
+  root.innerHTML=rTopbar(isAdmin)+'<div class="main">'+(PAGE==='admin'&&isAdmin?rAdmin():rReport(isAdmin,period))+'</div>';
+  if(MODAL==='section'&&ESEC)rSecModal();
+  if(MODAL==='settings'&&period&&isAdmin)rSetModal(period);
+}
+
+// ─── Topbar ───
+function rTopbar(isAdmin){
+  return '<nav class="top">'+
+    '<div class="top-t">📋 Báo cáo định kỳ <span class="top-s">| Chi cục Quản lý đất đai – Sở NN&amp;MT Đắk Lắk</span></div>'+
+    '<div class="fx g2 ac">'+
+    '<span class="xs" style="opacity:.68;color:#fff">'+esc(DB.cur.name||DB.cur.email)+'</span>'+
+    (isAdmin&&PAGE!=='admin'?'<button class="tbtn" onclick="go(\'admin\')">Quản trị</button>':'')+
+    (PAGE==='admin'?'<button class="tbtn" onclick="go(\'report\')">← Báo cáo</button>':'')+
+    '<button class="tbtn" onclick="logout()">Đăng xuất</button>'+
+    '</div></nav>';
+}
+
+// ─── Login ───
+function rLogin(){
+  return '<div class="lwrap"><div class="lcard">'+
+    '<div class="xs mu mb3" style="line-height:1.4">Sở Nông nghiệp và Môi trường tỉnh Đắk Lắk</div>'+
+    '<div class="w6 mb4" style="font-size:18px">🗂️ Báo cáo định kỳ<br><span style="font-size:14px;font-weight:400;color:var(--mu)">Chi cục Quản lý đất đai</span></div>'+
+    '<div class="tabs mb4">'+
+    '<button class="tab'+(AUTH==='in'?' on':'')+'" onclick="setAuth(\'in\')">Đăng nhập</button>'+
+    '<button class="tab'+(AUTH==='up'?' on':'')+'" onclick="setAuth(\'up\')">Đăng ký</button>'+
+    '</div>'+
+    '<div class="mb3"><label class="lbl">Email công vụ</label><input class="inp" id="le" type="email" placeholder="ten@daklak.gov.vn" autocomplete="email"></div>'+
+    '<div class="mb3"><label class="lbl">Mật khẩu</label><input class="inp" id="lp" type="password" placeholder="Tối thiểu 6 ký tự" autocomplete="current-password"></div>'+
+    '<div id="regx" style="display:'+(AUTH==='up'?'block':'none')+'">'+
+    '<div class="mb3"><label class="lbl">Họ và tên</label><input class="inp" id="ln" placeholder="Nguyễn Văn A"></div>'+
+    '<div class="mb3"><label class="lbl">Chức vụ / Phòng ban</label><input class="inp" id="lpos" placeholder="Chuyên viên phòng Giao đất"></div>'+
+    '</div>'+
+    '<div id="amsg" style="display:none;padding:8px 12px;border-radius:var(--r);font-size:13px;margin-bottom:12px"></div>'+
+    '<button class="btn bpr" style="width:100%;justify-content:center;padding:9px" onclick="doAuth()">'+(AUTH==='in'?'Đăng nhập':'Đăng ký tài khoản')+'</button>'+
+    '<div class="xs te m4" style="text-align:center;line-height:1.8">Email phải được Quản trị viên thêm vào danh sách trước.<br><strong>Mặc định:</strong> admin@ccqldd.local / admin123</div>'+
+    '</div></div>';
+}
+function bLogin(){
+  var lp=document.getElementById('lp');
+  if(lp)lp.addEventListener('keydown',function(e){if(e.key==='Enter')doAuth();});
+  var le=document.getElementById('le');
+  if(le)le.addEventListener('keydown',function(e){if(e.key==='Enter'&&lp)lp.focus();});
+}
+function setAuth(m){AUTH=m;render();setTimeout(function(){document.getElementById('le')&&document.getElementById('le').focus();},30);}
+function amsg(txt,ok){
+  var el=document.getElementById('amsg');if(!el)return;
+  el.textContent=txt;el.style.display='block';
+  el.style.background=ok?'var(--okbg)':'var(--erbg)';
+  el.style.color=ok?'var(--ok)':'var(--er)';
+}
+function doAuth(){
+  var email=((document.getElementById('le')||{}).value||'').trim().toLowerCase();
+  var pass=((document.getElementById('lp')||{}).value||'').trim();
+  if(!email||!pass){amsg('Vui lòng nhập đủ thông tin');return;}
+  if(pass.length<6){amsg('Mật khẩu tối thiểu 6 ký tự');return;}
+  if(AUTH==='in'){
+    var u=DB.users.find(function(x){return x.email===email;});
+    if(!u){amsg('Email chưa đăng ký tài khoản');return;}
+    if(u.pw!==b64e(pass)){amsg('Mật khẩu không đúng');return;}
+    DB.cur={id:u.id,email:u.email,name:u.name,pos:u.pos,role:u.role};
+    saveDB();PAGE='report';render();
+  } else {
+    var allowed=DB.allowed.find(function(a){return a.email===email;});
+    if(!allowed){amsg('Email này chưa được Quản trị viên cấp quyền.');return;}
+    if(DB.users.find(function(x){return x.email===email;})){amsg('Email đã đăng ký. Hãy đăng nhập.');return;}
+    var nm=((document.getElementById('ln')||{}).value||'').trim();
+    var ps=((document.getElementById('lpos')||{}).value||'').trim();
+    var nu={id:uid(),email:email,pw:b64e(pass),name:nm||email,pos:ps,role:allowed.role};
+    DB.users.push(nu);DB.cur={id:nu.id,email:nu.email,name:nu.name,pos:nu.pos,role:nu.role};
+    saveDB();PAGE='report';render();
+  }
+}
+function logout(){DB.cur=null;saveDB();PAGE='login';AUTH='in';render();}
+function go(p){PAGE=p;render();}
+
+// ─── Report ───
+function rReport(isAdmin,period){
+  if(!period){
+    return '<div class="card" style="text-align:center;max-width:480px;margin:60px auto">'+
+      '<div style="font-size:38px;margin-bottom:12px">📭</div>'+
+      '<h2 style="margin-bottom:8px">Chưa có kỳ báo cáo nào</h2>'+
+      '<p class="mu sm">'+(isAdmin?'Bạn là Quản trị viên – hãy tạo kỳ báo cáo đầu tiên.':'Vui lòng đợi Quản trị viên tạo kỳ báo cáo.')+'</p>'+
+      (isAdmin?'<button class="btn bpr m4" onclick="createPeriod()">+ Tạo kỳ báo cáo đầu tiên</button>':'')+
+      '</div>';
+  }
+  var secs=period.secs||[];
+  var filled=secs.filter(function(s){return hasContent(s);}).length;
+  var approved=secs.filter(function(s){return s.status==='approved';}).length;
+  var pending=secs.filter(function(s){return s.status==='pending';}).length;
+  var totalDocs=(period.cc||0)+(period.so||0);
+
+  var vis=secs.filter(function(s){
+    if(FST==='empty'&&hasContent(s))return false;
+    if(FST!=='all'&&FST!=='empty'&&s.status!==FST)return false;
+    if(FOW&&!(s.owner||'').toLowerCase().includes(FOW.toLowerCase()))return false;
+    return true;
+  }).sort(function(a,b){return ORDER.indexOf(a.code)-ORDER.indexOf(b.code);});
+
+  var rows=''; var lastG='';
+  vis.forEach(function(sec){
+    var meta=SECS.find(function(m){return m.code===sec.code;});
+    var grpLabel=sec.code.startsWith('I.')?'I. Kết quả thực hiện':sec.code.startsWith('II.')?'II. Đánh giá & Kiến nghị':'III. Nhiệm vụ trọng tâm kỳ tiếp theo';
+    if(grpLabel!==lastG){rows+='<div class="shdr">'+grpLabel+'</div>';lastG=grpLabel;}
+    var hc=hasContent(sec);
+    var rc='row '+(sec.status==='approved'?'rok':sec.status==='pending'?'rwa':'rdft');
+    var bc=sec.status==='approved'?'bdg bdo':sec.status==='pending'?'bdg bdp':'bdg bdr';
+    var bt=sec.status==='approved'?'✓ Đã duyệt':sec.status==='pending'?'⏳ Chờ duyệt':'Dự thảo';
+    var preview=hc?esc(getPreview(sec)):'<span class="te">Chưa có nội dung</span>';
+    rows+='<div class="'+rc+'" onclick="openSec(\''+sec.id+'\')">' +
+      '<div class="fx ac g3">' +
+      '<div class="cod">'+esc(sec.code)+'</div>' +
+      '<div class="f1" style="min-width:0">' +
+      '<div class="w5" style="font-size:13.5px">'+esc(meta.title)+'</div>' +
+      '<div class="xs mu tr m1">'+preview+'</div>' +
+      '<div class="xs te m1">' +
+      (sec.owner?'👤 '+esc(sec.owner):'<span class="te">Chưa phân công</span>')+
+      (sec.uAt?' • '+fmtDT(sec.uAt):'')+
+      (sec.uBy?' bởi '+esc(sec.uBy):'')+
+      '</div></div>' +
+      '<span class="'+bc+'">'+bt+'</span>' +
+      '</div></div>';
+  });
+
+  // Announcement box
+  var period2=period;
+  var annHTML='';
+  var annSec=period2.secs&&period2.secs.find(function(s){return s.code==='I.11';});
+  if(annSec&&hasContent(annSec)){
+    var preview11=getPreview(annSec).slice(0,120);
+    annHTML='<div class="ann-box mb4">'+
+      '<div class="xs w6 mu mb2">📌 Thông báo kết luận trong kỳ (I.11)</div>'+
+      '<div class="ann-item xs">'+esc(preview11)+(preview11.length>=120?'…':'')+'</div>'+
+      '</div>';
+  }
+
+  return '<div class="fx ac jb mb4 wr g3">'+
+    '<div><div class="w6" style="font-size:17px">'+esc(period.label)+'</div>'+
+    '<div class="sm mu m1">'+fmtD(period.from)+' → '+fmtD(period.to)+
+    (period.next?' • Kỳ tới: <strong>'+esc(period.next)+'</strong>':'')+
+    ' <span class="ptb">'+esc(TYPES[period.type]||period.type)+'</span></div></div>'+
+    '<div class="fx g2 wr">'+
+    (isAdmin?'<button class="btn" onclick="openSet()">⚙️ Cài đặt kỳ</button>':'')+
+    '<button class="btn" onclick="doPrint()">🖨️ In / PDF</button>'+
+    '<button class="btn bpr" onclick="doWord()">⬇️ Xuất Word</button>'+
+    '</div></div>'+
+    '<div class="sgrid">'+
+    '<div class="stat"><div class="slbl">Đã có nội dung</div><div class="sval">'+filled+'<span style="font-size:13px;color:var(--mu)">/'+SECS.length+'</span></div></div>'+
+    '<div class="stat"><div class="slbl">Đã duyệt</div><div class="sval" style="color:var(--ok)">'+approved+'</div></div>'+
+    '<div class="stat"><div class="slbl">Chờ duyệt</div><div class="sval" style="color:var(--wa)">'+pending+'</div></div>'+
+    '<div class="stat"><div class="slbl">Tổng VB tham mưu</div><div class="sval">'+(totalDocs||'—')+'</div></div>'+
+    '</div>'+
+    annHTML+
+    '<div class="fbar">'+
+    '<span class="sm mu">Lọc:</span>'+
+    '<select class="sel" style="width:auto" onchange="FST=this.value;render()">'+
+    '<option value="all"'+(FST==='all'?' selected':'')+'>Tất cả mục</option>'+
+    '<option value="draft"'+(FST==='draft'?' selected':'')+'>Dự thảo</option>'+
+    '<option value="pending"'+(FST==='pending'?' selected':'')+'>Chờ duyệt</option>'+
+    '<option value="approved"'+(FST==='approved'?' selected':'')+'>Đã duyệt</option>'+
+    '<option value="empty"'+(FST==='empty'?' selected':'')+'>Chưa nhập</option>'+
+    '</select>'+
+    '<input class="inp" style="width:180px" placeholder="Tìm theo người phụ trách..." value="'+esc(FOW)+'" oninput="FOW=this.value;render()">'+
+    '<span class="xs te" style="margin-left:auto">'+vis.length+'/'+secs.length+' mục</span>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:7px">'+(rows||'<div class="mu sm" style="padding:20px;text-align:center">Không có mục nào phù hợp.</div>')+'</div>';
+}
+
+// ─── Helpers ───
+function hasContent(sec){
+  if((sec.content||'').trim()) return true;
+  if(sec.subs){ var keys=Object.keys(sec.subs); for(var i=0;i<keys.length;i++){ if((sec.subs[keys[i]]||'').trim()) return true; } }
+  return false;
+}
+function getPreview(sec){
+  if((sec.content||'').trim()) return sec.content.replace(/\s+/g,' ').slice(0,150);
+  if(sec.subs){ var keys=Object.keys(sec.subs); for(var i=0;i<keys.length;i++){ if((sec.subs[keys[i]]||'').trim()) return sec.subs[keys[i]].replace(/\s+/g,' ').slice(0,150); } }
+  return '';
+}
+function getFullContent(sec){
+  var meta=SECS.find(function(m){return m.code===sec.code;});
+  if(!meta||!meta.subs||!meta.subs.length) return sec.content||'';
+  var parts=[];
+  if((sec.content||'').trim()) parts.push(sec.content);
+  meta.subs.forEach(function(sub){
+    var v=(sec.subs&&sec.subs[sub.key])||'';
+    if(v.trim()) parts.push('['+sub.label+']\n'+v);
+  });
+  return parts.join('\n\n');
+}
+
+// ─── Section modal ───
+function openSec(id){
+  var period=DB.periods.find(function(p){return p.active;});
+  if(!period)return;
+  ESEC=id;MODAL='section';render();
+  setTimeout(function(){var el=document.getElementById('scc');if(el)el.focus();},60);
+}
+function rSecModal(){
+  var period=DB.periods.find(function(p){return p.active;});
+  var sec=period&&period.secs.find(function(s){return s.id===ESEC;});
+  if(!sec)return;
+  var meta=SECS.find(function(m){return m.code===sec.code;});
+  var isAdmin=DB.cur.role==='admin';
+  var hasSubs=meta.subs&&meta.subs.length>0;
+
+  var subsHTML='';
+  if(hasSubs){
+    subsHTML='<div class="mb3" style="border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden">';
+    subsHTML+='<div style="background:#f8f7f2;padding:8px 12px;font-size:11.5px;font-weight:600;color:var(--mu);border-bottom:1px solid var(--bdr)">Chi tiết theo nhóm (tuỳ chọn – có thể để trống và nhập vào ô Nội dung chung)</div>';
+    meta.subs.forEach(function(sub){
+      var val=(sec.subs&&sec.subs[sub.key])||'';
+      subsHTML+='<div style="padding:10px 12px;border-bottom:1px solid var(--bdr)">'+
+        '<label class="lbl" style="margin-bottom:4px"><strong>'+esc(sub.label)+'</strong></label>'+
+        '<div class="sub-hint">'+esc(sub.hint)+'</div>'+
+        '<textarea class="ta" rows="4" id="sub_'+esc(sub.key)+'" style="margin-top:4px;font-size:13px" placeholder="Nhập nội dung nhóm '+esc(sub.label)+'...">'+esc(val)+'</textarea>'+
+        '</div>';
+    });
+    subsHTML+='</div>';
+  }
+
+  var el=document.createElement('div');
+  el.className='backdrop';el.id='mbk';
+  el.onclick=function(e){if(e.target.id==='mbk')closeSec();};
+  el.innerHTML='<div class="modal" onclick="event.stopPropagation()">'+
+    '<div class="fx ac jb mb3">'+
+    '<div><div class="xs mu w6">'+esc(sec.code)+'</div><div class="w6" style="font-size:15px;line-height:1.35">'+esc(meta.title)+'</div></div>'+
+    '<button class="btn" onclick="closeSec()">✕ Đóng</button>'+
+    '</div>'+
+    '<div class="hint mb3"><strong>💡 Gợi ý:</strong> '+esc(meta.hint)+'</div>'+
+    '<div class="g2c mb3">'+
+    '<div><label class="lbl">Người phụ trách</label><input class="inp" id="sco" value="'+esc(sec.owner||DB.cur.name||DB.cur.email)+'" placeholder="Họ tên + chức vụ"></div>'+
+    '<div><label class="lbl">Trạng thái</label><select class="sel" id="scs">'+
+    '<option value="draft"'+(sec.status==='draft'?' selected':'')+'>Dự thảo</option>'+
+    '<option value="pending"'+(sec.status==='pending'?' selected':'')+'>⏳ Trình duyệt</option>'+
+    '<option value="approved"'+(sec.status==='approved'?' selected':'')+'>'+(isAdmin?'✓ Duyệt':'Đã duyệt')+'</option>'+
+    '</select></div>'+
+    '</div>'+
+    subsHTML+
+    '<label class="lbl">'+(hasSubs?'Nội dung chung (tổng hợp / bổ sung)':'Nội dung báo cáo')+'</label>'+
+    '<textarea class="ta" id="scc" rows="'+(hasSubs?8:14)+'" placeholder="Mỗi dòng xuống dòng = 1 đoạn trong báo cáo. Dùng dấu - để liệt kê...">'+esc(sec.content||'')+'</textarea>'+
+    '<div class="xs te m2">'+(sec.uAt?'Cập nhật: '+fmtDT(sec.uAt)+(sec.uBy?' bởi '+esc(sec.uBy):''):'Chưa có nội dung')+'</div>'+
+    '<div class="fx g2 m3" style="justify-content:space-between">'+
+    '<button class="btn ber" onclick="clearSec()">🗑️ Xoá nội dung</button>'+
+    '<div class="fx g2"><button class="btn" onclick="closeSec()">Huỷ</button>'+
+    '<button class="btn bpr" onclick="saveSec()">💾 Lưu (Ctrl+S)</button></div>'+
+    '</div></div>';
+  document.body.appendChild(el);
+}
+function closeSec(){ESEC=null;MODAL=null;var el=document.getElementById('mbk');if(el)el.remove();}
+function clearSec(){
+  if(!confirm('Xoá toàn bộ nội dung mục này?'))return;
+  var el=document.getElementById('scc');if(el)el.value='';
+  var meta=SECS.find(function(m){var period=DB.periods.find(function(p){return p.active;});var sec=period&&period.secs.find(function(s){return s.id===ESEC;});return sec&&m.code===sec.code;});
+  if(meta&&meta.subs)meta.subs.forEach(function(sub){var el2=document.getElementById('sub_'+sub.key);if(el2)el2.value='';});
+}
+function saveSec(){
+  var period=DB.periods.find(function(p){return p.active;});
+  if(!period||!ESEC)return;
+  var idx=period.secs.findIndex(function(s){return s.id===ESEC;});
+  if(idx<0)return;
+  var meta=SECS.find(function(m){return m.code===period.secs[idx].code;});
+  var newSubs=null;
+  if(meta&&meta.subs&&meta.subs.length){
+    newSubs={};
+    meta.subs.forEach(function(sub){
+      var el=document.getElementById('sub_'+sub.key);
+      newSubs[sub.key]=el?el.value:'';
+    });
+  }
+  period.secs[idx]=Object.assign({},period.secs[idx],{
+    owner:(document.getElementById('sco')||{}).value||'',
+    status:(document.getElementById('scs')||{}).value||'draft',
+    content:(document.getElementById('scc')||{}).value||'',
+    subs:newSubs||period.secs[idx].subs,
+    uAt:now(),uBy:DB.cur.name||DB.cur.email,
+  });
+  saveDB();closeSec();toast('Đã lưu ✓');render();
+}
+
+// ─── Settings modal ───
+function openSet(){MODAL='settings';render();}
+function rSetModal(period){
+  var el=document.createElement('div');
+  el.className='backdrop';el.id='sbk';
+  el.onclick=function(e){if(e.target.id==='sbk')closeSet();};
+  el.innerHTML='<div class="modal" onclick="event.stopPropagation()">'+
+    '<div class="fx ac jb mb4"><div class="w6" style="font-size:15px">⚙️ Cài đặt kỳ báo cáo</div>'+
+    '<button class="btn" onclick="closeSet()">✕ Đóng</button></div>'+
+    '<div class="g2c mb3">'+
+    '<div><label class="lbl">Loại kỳ</label><select class="sel" id="pt">'+
+    Object.entries(TYPES).map(function(kv){return'<option value="'+kv[0]+'"'+(period.type===kv[0]?' selected':'')+'>'+kv[1]+'</option>';}).join('')+
+    '</select></div>'+
+    '<div><label class="lbl">Nhãn kỳ báo cáo</label><input class="inp" id="pl" value="'+esc(period.label)+'" placeholder="VD: Quý II, 6 tháng đầu năm 2026"></div>'+
+    '<div><label class="lbl">Từ ngày</label><input class="inp" type="date" id="pf" value="'+(period.from||'')+'"></div>'+
+    '<div><label class="lbl">Đến ngày</label><input class="inp" type="date" id="pto" value="'+(period.to||'')+'"></div>'+
+    '<div><label class="lbl">Số VB Chi cục ban hành</label><input class="inp" type="number" id="pcc" value="'+(period.cc||0)+'" min="0"></div>'+
+    '<div><label class="lbl">Số VB tham mưu Sở</label><input class="inp" type="number" id="pso" value="'+(period.so||0)+'" min="0"></div>'+
+    '</div>'+
+    '<div class="mb3"><label class="lbl">Kỳ tiếp theo (cho phần Nhiệm vụ trọng tâm)</label><input class="inp" id="pn" value="'+esc(period.next||'')+'" placeholder="VD: 6 tháng cuối năm 2026"></div>'+
+    '<div class="mb4"><label class="lbl">Người ký báo cáo (Chi cục trưởng / PCT)</label><input class="inp" id="ple" value="'+esc(period.leader||'Mai Văn Phúc')+'" placeholder="Họ và tên"></div>'+
+    '<hr>'+
+    '<div class="fx g2" style="justify-content:space-between;flex-wrap:wrap">'+
+    '<button class="btn ber" onclick="newPeriod()">📅 Bắt đầu kỳ mới</button>'+
+    '<div class="fx g2"><button class="btn" onclick="closeSet()">Huỷ</button>'+
+    '<button class="btn bpr" onclick="saveSet()">💾 Lưu cài đặt</button></div>'+
+    '</div></div>';
+  document.body.appendChild(el);
+}
+function closeSet(){MODAL=null;var el=document.getElementById('sbk');if(el)el.remove();}
+function g(id){return((document.getElementById(id)||{}).value||'');}
+function saveSet(){
+  var p=DB.periods.find(function(x){return x.active;});if(!p)return;
+  Object.assign(p,{type:g('pt'),label:g('pl'),from:g('pf')||null,to:g('pto')||null,
+    next:g('pn')||null,cc:parseInt(g('pcc'))||0,so:parseInt(g('pso'))||0,
+    leader:g('ple')||'Mai Văn Phúc'});
+  saveDB();closeSet();toast('Đã lưu cài đặt kỳ ✓');render();
+}
+function newPeriod(){
+  var label=prompt('Nhãn kỳ báo cáo mới (VD: Quý III/2026):');if(!label)return;
+  if(!confirm('Tạo kỳ "'+label+'" mới?\nKỳ hiện tại sẽ được lưu trữ (không bị xoá).'))return;
+  DB.periods.forEach(function(p){p.active=false;});
+  var np={id:uid(),label:label,type:'month',from:null,to:null,next:null,cc:0,so:0,leader:'Mai Văn Phúc',active:true,at:now(),secs:[]};
+  np.secs=mkSecs(np.id);DB.periods.push(np);
+  saveDB();closeSet();toast('Đã tạo kỳ mới ✓');render();
+}
+function createPeriod(){
+  var label=prompt('Nhãn kỳ báo cáo đầu tiên (VD: Quý II, 6 tháng đầu năm 2026):');if(!label)return;
+  var np={id:uid(),label:label,type:'6month',from:null,to:null,next:null,cc:0,so:0,leader:'Mai Văn Phúc',active:true,at:now(),secs:[]};
+  np.secs=mkSecs(np.id);DB.periods.push(np);
+  saveDB();toast('Đã tạo kỳ ✓');render();
+}
+
+// ─── Admin ───
+function rAdmin(){
+  var periods=DB.periods.slice().reverse();
+  return '<h1 style="font-size:19px;margin-bottom:18px">🛠️ Quản trị hệ thống</h1>'+
+  '<div class="card mb6">'+
+  '<h2 style="font-size:15px;margin:0 0 6px">Cấp quyền truy cập (Whitelist)</h2>'+
+  '<p class="sm mu mb4">Chỉ email trong danh sách mới được đăng ký tài khoản.</p>'+
+  '<div class="fx g2 mb4 wr">'+
+  '<input class="inp" id="ne" type="email" placeholder="email@daklak.gov.vn" style="flex:2;min-width:160px">'+
+  '<select class="sel" id="nr" style="flex:1;min-width:130px"><option value="member">Chuyên viên</option><option value="admin">Quản trị viên</option></select>'+
+  '<input class="inp" id="nn" placeholder="Ghi chú (phòng ban...)" style="flex:2;min-width:150px">'+
+  '<button class="btn bpr" onclick="addAllowed()">+ Thêm</button>'+
+  '</div>'+
+  '<div style="overflow-x:auto"><table><thead><tr><th>Email</th><th>Vai trò</th><th>Ghi chú</th><th>Ngày thêm</th><th></th></tr></thead><tbody>'+
+  (DB.allowed.length===0?'<tr><td colspan="5" class="mu" style="text-align:center;padding:18px">Chưa có email nào</td></tr>':'')+
+  DB.allowed.map(function(a){
+    return '<tr><td>'+esc(a.email)+'</td>'+
+      '<td><span class="bdg '+(a.role==='admin'?'bda':'bdr')+'">'+(a.role==='admin'?'Admin':'Chuyên viên')+'</span></td>'+
+      '<td>'+(a.note?esc(a.note):'—')+'</td>'+
+      '<td class="xs mu">'+(a.at?a.at.split('T')[0]:'—')+'</td>'+
+      '<td><button class="btn bsm ber" onclick="rmAllowed(\''+esc(a.email)+'\')">Xoá</button></td></tr>';
+  }).join('')+
+  '</tbody></table></div></div>'+
+  '<div class="card mb6">'+
+  '<h2 style="font-size:15px;margin:0 0 12px">Người dùng đã đăng ký ('+DB.users.length+')</h2>'+
+  '<div style="overflow-x:auto"><table><thead><tr><th>Email</th><th>Họ tên</th><th>Chức vụ</th><th>Vai trò</th><th></th></tr></thead><tbody>'+
+  (DB.users.length===0?'<tr><td colspan="5" class="mu" style="text-align:center;padding:18px">Chưa có người dùng</td></tr>':'')+
+  DB.users.map(function(u){
+    return '<tr><td>'+esc(u.email)+'</td>'+
+      '<td><input class="inp" style="font-size:12px;padding:3px 8px" value="'+esc(u.name||'')+'" onblur="upUser(\''+u.id+'\',\'name\',this.value)"></td>'+
+      '<td><input class="inp" style="font-size:12px;padding:3px 8px" value="'+esc(u.pos||'')+'" onblur="upUser(\''+u.id+'\',\'pos\',this.value)"></td>'+
+      '<td><select class="sel" style="font-size:12px;padding:3px 8px" onchange="upUser(\''+u.id+'\',\'role\',this.value)"><option value="member"'+(u.role==='member'?' selected':'')+'>Chuyên viên</option><option value="admin"'+(u.role==='admin'?' selected':'')+'>Admin</option></select></td>'+
+      '<td><button class="btn bsm ber" onclick="delUser(\''+u.id+'\')">Xoá</button></td></tr>';
+  }).join('')+
+  '</tbody></table></div></div>'+
+  '<div class="card">'+
+  '<h2 style="font-size:15px;margin:0 0 12px">Lịch sử kỳ báo cáo ('+periods.length+')</h2>'+
+  '<div style="overflow-x:auto"><table><thead><tr><th>Kỳ</th><th>Loại</th><th>Từ ngày</th><th>Đến ngày</th><th>Nội dung</th><th>Trạng thái</th></tr></thead><tbody>'+
+  (periods.length===0?'<tr><td colspan="6" class="mu" style="text-align:center;padding:18px">Chưa có kỳ</td></tr>':'')+
+  periods.map(function(p){
+    var done=(p.secs||[]).filter(function(s){return hasContent(s);}).length;
+    return '<tr><td class="w5">'+esc(p.label)+'</td>'+
+      '<td><span class="ptb">'+esc(TYPES[p.type]||p.type)+'</span></td>'+
+      '<td class="sm mu">'+fmtD(p.from)+'</td><td class="sm mu">'+fmtD(p.to)+'</td>'+
+      '<td>'+done+'/'+SECS.length+' mục</td>'+
+      '<td>'+(p.active?'<span class="bdg bdo">✓ Đang dùng</span>':'<span class="bdg bdr">Lưu trữ</span>')+'</td></tr>';
+  }).join('')+
+  '</tbody></table></div>'+
+  '<div class="m4 fx g2">'+
+  '<button class="btn" onclick="exportJSON()">⬇️ Xuất dữ liệu (.json)</button>'+
+  '<button class="btn" onclick="importJSON()">⬆️ Nhập dữ liệu (.json)</button>'+
+  '</div></div>';
+}
+function addAllowed(){
+  var email=(g('ne')||'').trim().toLowerCase();var role=g('nr')||'member';var note=(g('nn')||'').trim();
+  if(!email){toast('Nhập email trước',true);return;}
+  if(DB.allowed.find(function(a){return a.email===email;})){toast('Email đã trong danh sách',true);return;}
+  DB.allowed.unshift({email:email,role:role,note:note||null,at:now()});
+  saveDB();toast('Đã thêm '+email);render();
+}
+function rmAllowed(email){
+  if(!confirm('Xoá '+email+' khỏi danh sách?'))return;
+  DB.allowed=DB.allowed.filter(function(a){return a.email!==email;});
+  saveDB();toast('Đã xoá');render();
+}
+function upUser(id,key,val){
+  var u=DB.users.find(function(x){return x.id===id;});if(!u)return;
+  u[key]=val;if(DB.cur&&DB.cur.id===id)DB.cur[key]=val;
+  saveDB();toast('Đã cập nhật ✓');
+}
+function delUser(id){
+  if(!confirm('Xoá tài khoản này?'))return;
+  DB.users=DB.users.filter(function(u){return u.id!==id;});
+  saveDB();toast('Đã xoá');render();
+}
+function exportJSON(){
+  var blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='ccqldd-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+}
+function importJSON(){
+  var inp=document.createElement('input');inp.type='file';inp.accept='.json';
+  inp.onchange=function(e){
+    var f=e.target.files[0];if(!f)return;
+    var r=new FileReader();r.onload=function(ev){
+      try{
+        if(!confirm('Nhập sẽ GHI ĐÈ toàn bộ dữ liệu hiện tại. Tiếp tục?'))return;
+        localStorage.setItem(KEY,JSON.stringify(JSON.parse(ev.target.result)));
+        DB=loadDB();toast('Đã nhập dữ liệu ✓');render();
+      }catch(err){toast('File không hợp lệ',true);}
+    };r.readAsText(f);
+  };inp.click();
+}
+
+// ─── Export Word ───
+function doWord(){
+  var period=DB.periods.find(function(p){return p.active;});
+  if(!period){toast('Chưa có kỳ báo cáo',true);return;}
+  var byCode={};(period.secs||[]).forEach(function(s){byCode[s.code]=s;});
+  var leader=period.leader||'Mai Văn Phúc';
+  var label=period.label||'';var nextLabel=period.next||'';
+  var total=(period.cc||0)+(period.so||0);
+  var range=(period.from&&period.to)?' (từ ngày '+fmtD(period.from)+' đến '+fmtD(period.to)+')':'';
+
+  function ec(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function ct(txt){
+    if(!(txt||'').trim())return'<p style="color:#888;font-style:italic">(Chưa có nội dung)</p>';
+    return txt.replace(/\r\n/g,'\n').split('\n').map(function(l){
+      return l.trim()===''?'<p>&nbsp;</p>':'<p style="text-indent:1.5em">'+ec(l)+'</p>';
+    }).join('');
+  }
+  function renderSec(code){
+    var sec=byCode[code];if(!sec)return ct('');
+    return ct(getFullContent(sec));
+  }
+
+  var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'+
+    '<head><meta charset="UTF-8"><style>body{font-family:"Times New Roman";font-size:13pt;line-height:1.7;margin:2.5cm 2cm}'+
+    'h1{font-size:16pt;text-align:center;margin:6px 0 2px}h2{font-size:13pt;margin:12px 0 4px}h3{font-size:12.5pt;margin:8px 0 4px}p{margin:1px 0}table{width:100%;border-collapse:collapse}'+
+    '</style><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--></head><body>'+
+    '<table style="width:100%;border:none"><tr>'+
+    '<td style="width:50%;text-align:center;font-size:12pt;vertical-align:top">'+
+    '<p>SỞ NÔNG NGHIỆP VÀ MÔI TRƯỜNG</p><p><b>CHI CỤC QUẢN LÝ ĐẤT ĐAI</b></p><p>___________</p><p>Số:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/BC-CCQLĐĐ</p></td>'+
+    '<td style="width:50%;text-align:center;font-size:12pt;vertical-align:top">'+
+    '<p><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b></p><p><b>Độc lập - Tự do - Hạnh phúc</b></p>'+
+    '<p>________________________</p><p><i>Đắk Lắk, ngày&nbsp;&nbsp;&nbsp;&nbsp;tháng&nbsp;&nbsp;&nbsp;&nbsp;năm 2026</i></p></td>'+
+    '</tr></table><br>'+
+    '<h1>BÁO CÁO</h1>'+
+    '<p style="text-align:center;font-weight:bold;font-size:13pt">Tình hình kinh tế xã hội, đảm bảo quốc phòng an ninh '+ec(label.toLowerCase())+' và nhiệm vụ trọng tâm '+ec(nextLabel.toLowerCase())+'</p><br>'+
+    '<p><b>Kính gửi: Sở Nông nghiệp và Môi trường.</b></p>'+
+    ct('Thực hiện chỉ đạo của Giám đốc Sở Nông nghiệp và Môi trường về việc báo cáo tình hình thực hiện kế hoạch phát triển kinh tế - xã hội, đảm bảo quốc phòng an ninh '+label+' và nhiệm vụ trọng tâm '+nextLabel+'. Qua rà soát, tổng hợp nhiệm vụ được giao, Chi cục Quản lý đất đai báo cáo kết quả thực hiện như sau:')+
+    (total?ct('Trong '+label.toLowerCase()+range+', Chi cục Quản lý đất đai ban hành và tham mưu cho Sở ban hành '+total+' văn bản (trong đó, Chi cục ban hành '+(period.cc||0)+' văn bản, tham mưu cho Sở ban hành '+(period.so||0)+' văn bản) về việc thực hiện các nhiệm vụ, lĩnh vực chuyên môn được giao. Kết quả cụ thể như sau:'):'');
+
+  html+='<h2>I. Kết quả thực hiện</h2>';
+  var secI=SECS.filter(function(s){return s.code.startsWith('I.');});
+  secI.forEach(function(meta){
+    html+='<h3>'+meta.code.replace('I.','')+'. '+ec(meta.title)+'</h3>'+renderSec(meta.code);
+  });
+  html+='<h2>II. Khó khăn; kiến nghị, đề xuất</h2>';
+  html+='<h3>1. Thuận lợi</h3>'+renderSec('II.1');
+  html+='<h3>2. Khó khăn, tồn tại</h3>'+renderSec('II.2');
+  html+='<h3>3. Kiến nghị</h3>'+renderSec('II.3');
+  html+='<h2>III. Nhiệm vụ trọng tâm '+ec(nextLabel)+'</h2>'+renderSec('III');
+  html+='<br><br><table style="width:100%;border:none"><tr><td style="width:50%"></td>'+
+    '<td style="text-align:center;font-size:12pt"><p><b>KT. CHI CỤC TRƯỞNG</b></p><p><b>PHÓ CHI CỤC TRƯỞNG</b></p><br><br><br><p><b>'+ec(leader)+'</b></p></td>'+
+    '</tr></table></body></html>';
+
+  var blob=new Blob(['\ufeff'+html],{type:'application/msword;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='BaoCao_'+label.replace(/[^a-zA-Z0-9]/g,'_')+'.doc';
+  a.click();toast('Đã xuất Word ✓');
+}
+
+// ─── Print / PDF ───
+function doPrint(){
+  var period=DB.periods.find(function(p){return p.active;});
+  if(!period){toast('Chưa có kỳ báo cáo',true);return;}
+  var byCode={};(period.secs||[]).forEach(function(s){byCode[s.code]=s;});
+  var leader=period.leader||'Mai Văn Phúc';
+  var label=period.label||'';var nextLabel=period.next||'';
+  var total=(period.cc||0)+(period.so||0);
+  var range=(period.from&&period.to)?' (từ ngày '+fmtD(period.from)+' đến '+fmtD(period.to)+')':'';
+
+  function ec(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function ct(txt){
+    if(!(txt||'').trim())return'<p style="color:#888;font-style:italic">(Chưa có nội dung)</p>';
+    return txt.replace(/\r\n/g,'\n').split('\n').map(function(l){
+      return l.trim()===''?'<p style="height:5px">&nbsp;</p>':'<p style="text-indent:1.5em;text-align:justify;margin:0 0 3px">'+ec(l)+'</p>';
+    }).join('');
+  }
+  function renderSec(code){var sec=byCode[code];if(!sec)return ct('');return ct(getFullContent(sec));}
+
+  var body='<table style="width:100%;border-collapse:collapse;margin-bottom:10px"><tr>'+
+    '<td style="width:50%;text-align:center;font-size:11.5pt;vertical-align:top"><p>SỞ NÔNG NGHIỆP VÀ MÔI TRƯỜNG</p><p><b>CHI CỤC QUẢN LÝ ĐẤT ĐAI</b></p>'+
+    '<p style="border-bottom:1px solid #000;width:100px;margin:3px auto"></p><p>Số:&nbsp;&nbsp;&nbsp;/BC-CCQLĐĐ</p></td>'+
+    '<td style="width:50%;text-align:center;font-size:11.5pt;vertical-align:top"><p><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b></p><p><b>Độc lập - Tự do - Hạnh phúc</b></p>'+
+    '<p style="border-bottom:1px solid #000;width:190px;margin:3px auto"></p><p><i>Đắk Lắk, ngày&nbsp;&nbsp;tháng&nbsp;&nbsp;năm 2026</i></p></td></tr></table>'+
+    '<h2 style="text-align:center;font-size:15pt;margin:6px 0 2px">BÁO CÁO</h2>'+
+    '<p style="text-align:center;font-weight:bold;font-size:12.5pt;margin:0 0 10px">Tình hình kinh tế xã hội, đảm bảo quốc phòng an ninh '+ec(label.toLowerCase())+' và nhiệm vụ trọng tâm '+ec(nextLabel.toLowerCase())+'</p>'+
+    '<p><b>Kính gửi: Sở Nông nghiệp và Môi trường.</b></p>'+
+    ct('Thực hiện chỉ đạo của Giám đốc Sở Nông nghiệp và Môi trường về việc báo cáo tình hình thực hiện kế hoạch phát triển kinh tế - xã hội, đảm bảo quốc phòng an ninh '+label+' và nhiệm vụ trọng tâm '+nextLabel+'. Qua rà soát, tổng hợp nhiệm vụ được giao, Chi cục Quản lý đất đai báo cáo kết quả thực hiện như sau:')+
+    (total?ct('Trong '+label.toLowerCase()+range+', Chi cục Quản lý đất đai ban hành và tham mưu cho Sở ban hành '+total+' văn bản (Chi cục ban hành '+(period.cc||0)+' văn bản, tham mưu Sở ban hành '+(period.so||0)+' văn bản) về thực hiện các nhiệm vụ, lĩnh vực chuyên môn được giao. Kết quả cụ thể như sau:'):'');
+
+  body+='<h2 style="font-size:12.5pt;margin:11px 0 4px">I. Kết quả thực hiện</h2>';
+  SECS.filter(function(s){return s.code.startsWith('I.');}).forEach(function(meta){
+    body+='<h3 style="font-size:12pt;margin:8px 0 3px">'+meta.code.replace('I.','')+'. '+ec(meta.title)+'</h3>'+renderSec(meta.code);
+  });
+  body+='<h2 style="font-size:12.5pt;margin:11px 0 4px">II. Khó khăn; kiến nghị, đề xuất</h2>';
+  body+='<h3 style="font-size:12pt;margin:8px 0 3px">1. Thuận lợi</h3>'+renderSec('II.1');
+  body+='<h3 style="font-size:12pt;margin:8px 0 3px">2. Khó khăn, tồn tại</h3>'+renderSec('II.2');
+  body+='<h3 style="font-size:12pt;margin:8px 0 3px">3. Kiến nghị</h3>'+renderSec('II.3');
+  body+='<h2 style="font-size:12.5pt;margin:11px 0 4px">III. Nhiệm vụ trọng tâm '+ec(nextLabel)+'</h2>'+renderSec('III');
+  body+='<div style="margin-top:36px;text-align:right"><p><b>KT. CHI CỤC TRƯỞNG</b></p><p><b>PHÓ CHI CỤC TRƯỞNG</b></p><br><br><br><p><b>'+ec(leader)+'</b></p></div>';
+
+  var win=window.open('','_blank');
+  win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Báo cáo '+ec(label)+'</title>'+
+    '<style>@page{size:A4;margin:2.5cm 2cm}body{font-family:"Times New Roman",serif;font-size:12.5pt;line-height:1.72;color:#000}'+
+    'h2,h3{margin-top:10px}p{margin:0 0 3px}table{border-collapse:collapse}</style></head>'+
+    '<body>'+body+'<script>window.onload=function(){window.print();};<\/script></body></html>');
+  win.document.close();
+}
+
+// ─── Keyboard ───
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key==='s'&&ESEC){e.preventDefault();saveSec();}
+  if(e.key==='Escape'&&ESEC){closeSec();}
+  if(e.key==='Escape'&&MODAL==='settings'){closeSet();}
+});
+
+render();
+</script>
+</body>
+</html>
